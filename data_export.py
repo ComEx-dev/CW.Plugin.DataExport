@@ -1,6 +1,6 @@
+from comex_worker.plugin_api import PluginError, get_runtime
 from conductor.client.worker.worker_task import worker_task
 
-from comex_worker.plugin_api import PluginError, get_runtime
 
 @worker_task(task_definition_name="comex.data.export", register_task_def=True)
 async def export_artifact(
@@ -20,7 +20,9 @@ async def export_artifact(
     source = await runtime.artifacts.get(artifact_id)
     resource_id = source.get("resource_id")
     if not isinstance(resource_id, str) or not resource_id:
-        raise PluginError("ARTIFACT_SCOPE_MISSING", "Artifact has no authorized resource scope")
+        raise PluginError(
+            "ARTIFACT_SCOPE_MISSING", "Artifact has no authorized resource scope"
+        )
     source_format = str(source.get("format") or "")
     target_format = output_format or source_format
     if compression:
