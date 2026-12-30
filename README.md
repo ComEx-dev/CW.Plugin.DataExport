@@ -38,7 +38,8 @@ export artifact ID derived from `comex.data.export` and the task
 ## Local check
 
 ```bash
-python -c "import ast; ast.parse(open('data_export.py').read()); print('ok')"
+uv sync
+uv run python -c "import importlib.util; spec = importlib.util.spec_from_file_location('plugin', 'data_export.py'); module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module); print('ok')"
 ```
 
 Full install/runner verification requires ComEx-Worker's plugin harness.
